@@ -64,3 +64,7 @@ archived_at: null
   - Odrzucone prostsze warianty: (a) sama strona statyczna bez Workera — nie zgadza się z wdrożeniem i flagą; (b) lista bez flagi — pierwsza publikacja ma być za flagą
 - Najbliżej konfliktu: prostota pierwszej wersji, przechodzi, bo kawałek pokazuje tylko listę.
 - Niezależny przegląd: brak konfliktów; z uwag „bez tego” usunięto z bloku część o `/zdrowie`, decyzję o stałej liście i punkt o zdejmowaniu ochrony
+
+## Zatrzymania autopilota
+
+- czas: 2026-12-11 20:02 · krok: implement · powód: odmowa uprawnień: Bash: sed -i 's/^status: implementing/status: implemented/' context/changes/lista-treningow/change.md; git add context/changes/lista-treningow/plan.md context/changes/lista-treningow/change.md context/changes/lista-treningow/runs · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
