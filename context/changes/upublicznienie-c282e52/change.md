@@ -61,3 +61,7 @@ archived_at: null
   - Odrzucone prostsze warianty: (a) zostawić kod flagi nieużywany — martwy kod z trasami wejścia; (b) wyłączyć flagę zmienną środowiska — zostaje kod do utrzymania
 - Najbliżej konfliktu: prostota, przechodzi, bo zmiana tylko usuwa kod.
 - Niezależny przegląd: 3 konflikty; poprawione: wykluczenie sumy minut przepisane na „poza tą zmianą, osobna pozycja (US-02)”, a „Po co” wiąże zmianę z US-01 i ryzykiem S-01; PRD i roadmapa (S-02 bez PRD refs, PRD mówi tylko o Ani) to luka dokumentów, nie intencji, bo zgodę na publiczny adres dała Ania
+
+## Zatrzymania autopilota
+
+- czas: 2026-12-11 20:08 · krok: implement · powód: odmowa uprawnień: Bash: sed -i 's|if (url.pathname === "/") {|if (url.pathname === "/x") {|' src/index.js; node --test 2>&1 | grep -E '^ℹ (pass|fail)'; git checkout -- src/index.js; grep -c '"/x"' src/index.js · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
