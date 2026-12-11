@@ -1,0 +1,63 @@
+---
+change_id: upublicznienie-c282e52
+title: Zdjęcie ochrony pierwszej publikacji
+status: new
+created: 2026-12-11
+updated: 2026-12-11
+archived_at: null
+---
+
+## Notes
+
+**Problem.** Pierwsza publikacja stoi za flagą: obcy człowiek, który wpisze adres, dostaje „nie ma takiej strony”. Ania dała zgodę na upublicznienie, więc ochrona nie jest już potrzebna.
+
+| Problem | Przyczyna | Dowód | Czym załatwiona |
+|---|---|---|---|
+| Strona `/` jest ukryta przed każdym bez linku lub nagłówka | kod flagi w Workerze odpowiada 404 bez obejścia i bez ciasteczka (src/index.js:45-58) | „tak, upublicznij” (odpowiedź Ani na „Upublicznić?”, commit c282e52) | krok 1 · C1 · C2 |
+
+**Oczekiwany efekt.**
+- Strona `/` odpowiada 200 z listą treningów każdemu, bez nagłówka i bez ciasteczka.
+- W kodzie nie ma tras `/wejscie` ani ciasteczka flagi; `/zdrowie` zostaje.
+  Czego nie będzie: jednorazowy link do `/wejscie` przestanie działać i da „nie ma takiej strony”.
+
+**Scenariusz człowieka.**
+1. Ktoś otwiera stronę `/` aplikacji bez żadnego linku i widzi listę treningów Ani z datą, rodzajem i liczbą minut.
+   - Sprawdzenie: strona · stan końcowy: strona odpowiada 200 z listą treningów · sprzątanie: nic nie tworzy
+
+**Kogo dotyczy.** Ania i każdy, komu poda adres; czytają stronę w przeglądarce, a testy sprawdzają odpowiedź strony bez przeglądarki.
+
+**Ograniczenia.**
+- Pole `ochrona` jest już usunięte z `## Wdrożenie` w `CLAUDE.md`; tej sekcji kawałek nie zmienia.
+- Pole `obejście ochrony` i sprawdzenie na żywo „strona” zostają bez zmian.
+- Jeden Worker w `src/index.js`, testy `node --test`.
+
+**Czego nie robimy.**
+- Dopisywania treningów i logowania; suma minut (US-02) nie jest częścią tej zmiany i zostaje do osobnej pozycji.
+- Zmiany workflow ani sekretów wdrożenia.
+
+**Decyzje z góry.**
+- Upublicznić aplikację. Źródło: człowiek — „tak, upublicznij” (odpowiedź na „Upublicznić?”)
+
+**Kryteria akceptacji.**
+
+- **C1.** Żądanie `/` bez nagłówka obejścia i bez ciasteczka odpowiada 200, a HTML zawiera każdy trening jako „data · rodzaj · N min”; `/zdrowie` odpowiada `ok`.
+  - Sprawdzenie: polecenie `node --test`
+  - Zakres testów: bez ekranów
+- **C2.** Kod Workera nie ma tras `/wejscie` ani `/wejscie/<znak>`, podpisu ani ciasteczka flagi, a żądanie `/wejscie` odpowiada 404.
+  - Sprawdzenie: polecenie `node --test`
+
+**Ryzyko.** Niskie. Zmiana usuwa kod flagi z Workera i otwiera już zaakceptowaną stronę, ma testy i nie dotyka danych, logowania, zależności ani publicznego API.
+
+**Zgodność z piramidą.**
+- Po co: pozycja S-02 roadmapy po zgodzie Ani: domyka ryzyko „za flagą do »tak« Ani” z S-01 (US-01, FR-001), więc lista treningów jest widoczna dla każdego, kto zna adres.
+- Zakłady: wzmacnia prostotę (mniej kodu); nie łamie wykluczeń, bo niczego nie dopisuje.
+- Granice:
+  - Instalacja: nic
+  - Pieniądze: nic
+  - Dane: nic
+  - Terminal człowieka: nic
+  - Nieodwracalne przed akceptacją: nic, bo zgoda Ani na upublicznienie już jest
+  - Tymczasowe na stałe: nic
+  - Odrzucone prostsze warianty: (a) zostawić kod flagi nieużywany — martwy kod z trasami wejścia; (b) wyłączyć flagę zmienną środowiska — zostaje kod do utrzymania
+- Najbliżej konfliktu: prostota, przechodzi, bo zmiana tylko usuwa kod.
+- Niezależny przegląd: 3 konflikty; poprawione: wykluczenie sumy minut przepisane na „poza tą zmianą, osobna pozycja (US-02)”, a „Po co” wiąże zmianę z US-01 i ryzykiem S-01; PRD i roadmapa (S-02 bez PRD refs, PRD mówi tylko o Ani) to luka dokumentów, nie intencji, bo zgodę na publiczny adres dała Ania
