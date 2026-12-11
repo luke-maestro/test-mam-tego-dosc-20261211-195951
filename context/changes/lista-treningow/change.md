@@ -1,7 +1,7 @@
 ---
 change_id: lista-treningow
 title: Lista treningów na stronie głównej
-status: implemented
+status: impl_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -68,3 +68,10 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-11 20:02 · krok: implement · powód: odmowa uprawnień: Bash: sed -i 's/^status: implementing/status: implemented/' context/changes/lista-treningow/change.md; git add context/changes/lista-treningow/plan.md context/changes/lista-treningow/change.md context/changes/lista-treningow/runs · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+
+## Decyzje triage
+
+### context/changes/lista-treningow/reviews/impl-review.md
+
+- F1 — Komunikat startera obiecuje listę, a sprawdza tylko tytuł (OBSERVATION, narzedzia/na_zywo.js:24-25): AUTO-SKIP (styl): to tylko opis w komunikacie startera. Kryterium C2 definiuje przejście jako status 200 i tytuł strony, więc starter jest z nim zgodny. Plan wyłącza `narzedzia/` z tej zmiany, a listę sprawdza test C1.
+- F2 — Brak reguły dla pustej listy treningów (OBSERVATION, src/index.js): AUTO-SKIP (przypadek szczególny): pusta lista nie zdarza się przy normalnym używaniu, bo lista jest stała w kodzie. Dopisywanie treningów jest wyłączone w „Czego nie robimy” i nie ma tego w „Chroni przed”.
