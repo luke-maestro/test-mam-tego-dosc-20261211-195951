@@ -55,5 +55,5 @@ Zmienia układ: nie
 
 #### Automated
 
-- [x] 1.1 Test strony głównej przechodzi
-- [x] 1.2 Cały zestaw przechodzi
+- [x] 1.1 Test strony głównej przechodzi — 6e5bdae
+- [x] 1.2 Cały zestaw przechodzi — 6e5bdae
