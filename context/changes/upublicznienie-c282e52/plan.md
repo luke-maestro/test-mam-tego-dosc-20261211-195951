@@ -57,4 +57,4 @@ Zmienia układ: nie
 
 #### Automated
 
-- [x] 1.1 Worker bez flagi, testy przechodzą
+- [x] 1.1 Worker bez flagi, testy przechodzą — dca03dd
