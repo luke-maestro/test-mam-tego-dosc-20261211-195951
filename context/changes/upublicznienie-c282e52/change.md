@@ -1,7 +1,7 @@
 ---
 change_id: upublicznienie-c282e52
 title: Zdjęcie ochrony pierwszej publikacji
-status: planned
+status: implementing
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
