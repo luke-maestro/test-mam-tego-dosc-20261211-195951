@@ -13,3 +13,13 @@ test("punkt zdrowia odpowiada ok", async () => {
   assert.equal(odpowiedz.status, 200);
   assert.equal(await odpowiedz.text(), "ok");
 });
+
+test("strona główna: lista z obejściem, 404 bez niego", async () => {
+  const env = { OBEJSCIE: "sekret-testowy" };
+  const z = await worker.fetch(new Request("https://przyklad.invalid/", { headers: { "x-obejscie": env.OBEJSCIE } }), env);
+  assert.equal(z.status, 200);
+  const html = await z.text();
+  for (const t of TRENINGI) assert.ok(html.includes(`${t.data} · ${t.rodzaj} · ${t.minuty} min`));
+  const bez = await worker.fetch(new Request("https://przyklad.invalid/"), env);
+  assert.equal(bez.status, 404);
+});
