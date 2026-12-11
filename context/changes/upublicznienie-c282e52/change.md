@@ -1,7 +1,7 @@
 ---
 change_id: upublicznienie-c282e52
 title: Zdjęcie ochrony pierwszej publikacji
-status: implemented
+status: impl_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -61,6 +61,13 @@ archived_at: null
   - Odrzucone prostsze warianty: (a) zostawić kod flagi nieużywany — martwy kod z trasami wejścia; (b) wyłączyć flagę zmienną środowiska — zostaje kod do utrzymania
 - Najbliżej konfliktu: prostota, przechodzi, bo zmiana tylko usuwa kod.
 - Niezależny przegląd: 3 konflikty; poprawione: wykluczenie sumy minut przepisane na „poza tą zmianą, osobna pozycja (US-02)”, a „Po co” wiąże zmianę z US-01 i ryzykiem S-01; PRD i roadmapa (S-02 bez PRD refs, PRD mówi tylko o Ani) to luka dokumentów, nie intencji, bo zgodę na publiczny adres dała Ania
+
+## Decyzje triage
+
+### context/changes/upublicznienie-c282e52/reviews/impl-review.md
+
+- F1 — infrastructure.md nadal opisuje flagę ochrony (OBSERVATION, context/foundation/infrastructure.md:6): AUTO-SKIP (styl): nieaktualny opis to uwaga o opisie, nie o błędzie; nie łamie C1 ani C2 i nie dotyczy bezpieczeństwa.
+- F2 — test-plan.md wymienia test flagi, którego już nie ma (OBSERVATION, context/foundation/test-plan.md:15): AUTO-SKIP (styl): nieaktualny wiersz ryzyka to uwaga o opisie; test strony publicznej przechodzi (C1, C2).
 
 ## Zatrzymania autopilota
 
